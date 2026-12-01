@@ -321,14 +321,24 @@ recency.
 
 ## Phase 5 - Methodology note + reflection, Sections 4 and 5 (FREE, 35 min)
 
-- [ ] 13-field note for churn prediction. Field 7 counterfactual: the recency-only rule
+- [x] 13-field note for churn prediction. Field 7 counterfactual: the recency-only rule
       (our baseline, with its measured share of the churners the model finds). Field 9 is
       90 days; reconcile field 8 against it (cohort-based reporting, leading indicators
       labelled as such)
-- [ ] ~300-word reflection: two weakest causal links by name, an experiment for each with
+- [x] ~300-word reflection: two weakest causal links by name, an experiment for each with
       metric, population, duration, success criterion and an n/power sketch; least-observed
       layer (user experience: no offer-send or redemption data captured), what would capture
       it and how long
+
+Status 2026-12-01: **done, no AWS calls.** Section 4 has all 13 fields for churn prediction;
+field 8 (measurement window) equals field 9 (90 days) and the gap is covered by leading
+indicators labelled provisional. Section 5 names two causal links, gives an experiment
+with n for each, and names User Experience as the least observed layer.
+
+- Counterfactual uses the recency rule measured in Phase 4 (0.2998 against 0.3318, with
+  the data-source caveat written into the field).
+- The engineering estimate in Section 5 (two to three weeks for one data engineer) is an
+  assumption; nothing in the repo measures it.
 
 ## Phase 6 - Teardown gate and submit (30 min)
 

@@ -345,8 +345,54 @@ https://knowledge.wharton.upenn.edu/article/why-retention-plans-dont-work/ (read
 
 ## 4. Value Methodology Note
 
-<!-- Phase 5 -->
+### Value Methodology Note: Churn Prediction
+
+| Field | Value |
+|-------|-------|
+| 1. System name | NorthStar Churn Prediction: XGBoost model, registry package v4 of `northstar-churn-models`, served in Labs 5 and 6 as `northstar-churn-prod`. It scores every active customer for the probability of no purchase in the next 90 days; the top 10% by score is the retention contact list. |
+| 2. Business objective | Reduce the annual customer loss rate from 18% of 2.1M active customers. The CDO's stated target is 14% within a year of deployment; Section 3 shows the supportable target is about 17.3%, to be confirmed by test. |
+| 3. Value dimension (efficiency / revenue / risk / experience) | **Revenue**: lifetime value retained from customers who would otherwise have left. Not efficiency: the system replaces no labor. |
+| 4. Primary metric | **Incremental 90-day retention in the contact list**: the 90-day churn rate of held-out top-decile customers minus that of contacted top-decile customers, in percentage points, converted to customers kept. |
+| 5. Guardrail metrics (>=2) | (a) **Opt-out and complaint rate** within 7 days of contact: must not exceed ordinary marketing mail. (b) **Discount given per customer kept**: must stay below the $340 lifetime value it protects. (c) **Recall gap between loyalty tiers** at most 10 points (Lab 6 SLO 4); measured 31 points today, so this guardrail is already breached and the method must report results per tier. (d) **Recall@10%** on matured labels at least 0.25 (Lab 6 SLO 3; measured 0.3318). |
+| 6. Attribution method | **Randomized holdout**, analysed as intent-to-treat. For each campaign, 10% of the top decile is assigned to "no offer" by a hash of `customer_id` and the quarter, so a customer stays in the same arm for a full 90 days even though the list is rebuilt weekly. Everyone assigned to "offer" counts as treated whether or not the offer was opened. |
+| 7. Counterfactual | Two, answering different questions. **Without the offer:** the held-out tenth, same scores, same weeks, no contact. **Without the model:** the retention team's current practice, which is to segment on days since last purchase and send everyone the same 20% discount (redeemed by 6%, per the case). We measured that rule on the validation split: ranking by `days_since_last_purchase` and contacting the top 10% reaches 198 of 660 churners (Recall@10% 0.2998, AUC 0.7338) against the model's 219 (0.3318), so the rule surfaces about 90% as many churners as the model does. A fixed "more than 60 days" cut flags 589 of 3,000 customers (19.6%) and holds 278 churners (42%), but that is twice the contact budget. *Caveat:* the rule was scored on the local dry-run feature file (`.dryrun/features.csv`, same 6,999 / 3,000 split and 660 churners); the model's figure is from the CI run on the S3 feature table. |
+| 8. Measurement window | **90 days from the date of contact, per campaign cohort.** Results are reported monthly as a rolling set of the cohorts whose 90 days have fully elapsed. No cohort is reported on before then. |
+| 9. Time to observe outcome | **90 days**, because `churn_label` is "no purchase in the 90 days after the scoring date". Field 8 equals it by design. The gap is handled with labelled leading indicators, never with a shorter outcome window: at day 30 we report redemption and the share of each arm that has already purchased (a purchase settles that customer as retained, so it is a hard lower bound on final retention; Lab 6 runbook 1.3, signal B). Both are marked provisional. The first real figure exists about 97 days after the first campaign. |
+| 10. Confidence level (Low / Medium / High) | **Low.** The model side is measured (0.3318 on 3,000 validation customers); the value side is not: no offer has been sent, and the save rate that the whole conversion depends on is unobserved. The method above would raise it to High after one 90-day cohort. |
+| 11. Known confounders | (1) **Season and promotions**: December moves purchase behaviour for everyone; handled by comparing arms contacted in the same week. (2) **Other marketing**: both arms still receive ordinary campaigns, so the estimate is the effect of the retention offer on top of them. (3) **Treatment contaminates the label**: saved customers look like model errors in the next training set; retrain on holdout customers only, or flag treated rows. (4) **Sample against population**: the 22.0% 90-day rate in the 10,000-customer sample does not match 18% a year on 2.1M, so list composition in production will differ from testing. (5) **Tier mix**: Bronze holds 211 of 300 contact slots, so an overall result is mostly a Bronze result. (6) **Spillover**: a held-out customer in the same household as a contacted one may use the offer. |
+| 12. Financial conversion logic | Customers kept = (holdout 90-day churn rate - contacted 90-day churn rate) x customers contacted. Gross value = customers kept x **$340** lifetime value (case). Net value = gross value - discounts actually redeemed - platform cost for the period (churn system $522.50 a month, Section 2b). This reconciles to the case: one point of annual churn is 21,000 customers, or $7.14M, and 18 points is $128.5M. Applying the sample's Recall@10% to the case's 378,000 annual leavers (125,420 on the list) is a stated bridging assumption, used only for projection and replaced by the holdout count once it exists. |
+| 13. Metric owner and review cadence | **David Park (VP Marketing)** owns the metric and reviews it monthly with each matured cohort. **Robert Hess (CFO)** signs off the financial conversion quarterly. **Maya Chen (CDO)** reports it to the board quarterly and owns the decision to re-set the target. |
 
 ## 5. Measurement Reflection
 
-<!-- Phase 5 -->
+**Two weakest assumptions.** Both are in the churn pyramid, and both sit past the point
+where our measurements stop.
+
+1. *Top-decile membership -> offer redemption rate.* The model was trained to find
+   customers likely to leave. Nothing shows they are the ones an offer persuades.
+2. *Offer redemption rate -> incremental 90-day retention.* 27% of the top decile were
+   never leaving (precision 0.73), and they are the likeliest to redeem. Redemption can
+   rise while churn stays flat.
+
+**Experiments.** Sample sizes use n per arm = 16 p(1-p) / d^2 (80% power, 5% two-sided).
+
+1. *Two-list test.* Metric: 30-day redemption. Population: two random samples of 2,600
+   customers, one from the model's top decile and one from the recency rule's, sent the
+   same offer. 2,600 per arm detects 6% against 8% (16 x 0.07 x 0.93 / 0.02^2 = 2,604).
+   Duration: one campaign plus 30 days. Success: the model's list redeems at a rate no
+   lower than the rule's; if lower, the link is false and ranking should target
+   persuadability, not risk.
+2. *Holdout test.* Metric: 90-day churn rate. Population: one campaign's top decile,
+   21,000 held out at random, 189,000 contacted. The standard error of the difference is
+   about 0.36 points at a 60% churn rate, so a 1.0-point effect is detectable. Duration:
+   90 days plus a week to count. Success: contacted churn at least 1 point lower, interval
+   excluding zero. If redemption is 6% or more and this shows nothing, the link is false.
+
+**Least observed layer: User Experience.** The platform records scores and nothing after
+them. Missing: a contact log (customer, campaign, arm, offer, time sent), delivery and
+open events, and redemptions. The case's POS feed has a `promotion_code` column; our lab
+dataset does not carry it, so a redemption cannot be joined to an offer. To capture it:
+issue one promotion code per offer, have the offer job write the contact log to S3, add
+`promotion_code` to the Glue transform and join it in the feature job, and publish
+redemption rate per arm alongside `ChurnAlertVolume`. Estimate: two to three weeks for one
+data engineer, then 90 days before the first outcome exists.
