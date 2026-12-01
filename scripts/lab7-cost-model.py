@@ -39,7 +39,6 @@ ONLINE_SHARE, AOV_STORE, AOV_ONLINE = 0.28, 87.0, 112.0
 BUDGET = 85_000.0
 CONTACTS_PER_DAY, ROUTINE_SHARE = 14_000, 0.62
 TOP_DECILE = 0.10
-OFFER_SLA_SECONDS = 2.0            # "must respond within 2 seconds"
 
 # ---------------------------------------------------------------- [rate]
 R = dict(
@@ -69,7 +68,9 @@ PIPELINE_ACTION_MINUTES = 38       # CodePipeline, Oct 24 + Nov 14, over the sam
 DRIFT_JOB_HOURS = 0.034167         # one Evidently run, ml.t3.medium, 718 records
 MODEL_LATENCY_P50_S = 0.003181     # champion, docs/lab6-runbook.md:408
 NAT_GB_PER_PASS = (0.027646 + 0.055926 + 0.085286) / 6             # NatGateway-Bytes over 6 passes
-OFFER_IN_TOKENS, OFFER_OUT_TOKENS = 4000, 120                      # docs/lab3-evaluation-report.md 2.6
+# docs/lab3-evidence/rag_eval.csv: 16 metered offer calls, means of input_tokens,
+# output_tokens and latency_ms (2,154 ms; 11 of the 16 took longer than 2 s)
+OFFER_IN_TOKENS, OFFER_OUT_TOKENS, OFFER_SECONDS = 4103.5, 124.2, 2.1543
 ENDPOINT_INSTANCES = 2
 ALARMS, COMPOSITE_ALARMS, CUSTOM_METRICS = 9, 1, 9                 # monitoring/alerts/main.tf + rollback alarm
 
@@ -137,15 +138,15 @@ row("churn: real-time endpoint, 2 x ml.m5.large, 24x7", INFER, ENDPOINT_INSTANCE
     f"deployment/configs/endpoint-config-canary.json (2 variants, 1 instance each); {PL}",
     "As architected in Labs 5-6. 2.1M requests per day spread evenly is 24.3 per second, or 729 per "
     "instance-minute on 2 instances, under our scaling target of 1,000 (scaling-policy.json), so no scale-out.")
-row("offers: orchestration on Lambda", INFER, OFFERS_PER_MONTH * OFFER_SLA_SECONDS * LAMBDA_GB,
+row("offers: orchestration on Lambda", INFER, OFFERS_PER_MONTH * OFFER_SECONDS * LAMBDA_GB,
     "GB-seconds", R["lambda_gbs"], f"not deployed (ran on a laptop in Lab 3); {PL}",
-    f"{OFFERS_PER_MONTH:,.0f} offers x 2 s (the case's response limit, used as a ceiling) x {LAMBDA_GB} GB.")
+    f"{OFFERS_PER_MONTH:,.0f} offers x 2.154 s (our measured mean call time) x {LAMBDA_GB} GB memory (assumed).")
 row("offers: Lambda requests", INFER, OFFERS_PER_MONTH, "requests", R["lambda_req"],
     f"not deployed; {PL}", "One invocation per offer.")
-row("agent: orchestration on Lambda", INFER, AGENT_CALLS * OFFER_SLA_SECONDS * LAMBDA_GB,
+row("agent: orchestration on Lambda", INFER, AGENT_CALLS * OFFER_SECONDS * LAMBDA_GB,
     "GB-seconds", R["lambda_gbs"], f"not built (Track C); {PL}",
     f"{AGENT_CONTACTS:,.0f} routine contacts (14,000/day x 62%) x {AGENT_CALLS_PER_CONTACT} model calls "
-    f"x 2 s x {LAMBDA_GB} GB. Calls per contact is an assumption; nothing was measured.")
+    f"x 2.154 s x {LAMBDA_GB} GB. Calls per contact is an assumption; nothing was measured for the agent.")
 row("agent: Lambda requests", INFER, AGENT_CONTACTS, "requests", R["lambda_req"],
     f"not built (Track C); {PL}", "One invocation per routine contact.")
 row("NOT ADOPTED (2d): churn daily Batch Transform, 1 x ml.m5.large", INFER, BATCH_HOURS,
@@ -183,19 +184,19 @@ row("shared: NAT gateway data processed", DATA, NAT_GB_PER_PASS * SCALE * DAYS, 
 
 # --- Bedrock
 row("offers: Claude Haiku 4.5 input tokens", BEDROCK, OFFERS_PER_MONTH * OFFER_IN_TOKENS, "tokens",
-    R["haiku_in"], f"docs/lab3-evaluation-report.md 2.6 (about 4,000 input tokens per offer, metered); {PL}",
+    R["haiku_in"], f"docs/lab3-evidence/rag_eval.csv (mean 4,103.5 input tokens over 16 metered offers); {PL}",
     f"{OFFERS_PER_MONTH:,.0f} offers per month = top 10% of 2.1M (210,000) x {WEEKS:.4f} weekly campaigns.")
 row("offers: Claude Haiku 4.5 output tokens", BEDROCK, OFFERS_PER_MONTH * OFFER_OUT_TOKENS, "tokens",
-    R["haiku_out"], f"docs/lab3-evaluation-report.md 2.6 (about 120 output tokens per offer, metered); {PL}",
+    R["haiku_out"], f"docs/lab3-evidence/rag_eval.csv (mean 124.2 output tokens over 16 metered offers); {PL}",
     "Same offer volume.")
 row("offers: Titan Text Embeddings V2", BEDROCK, OFFERS_PER_MONTH * TITAN_TOKENS_PER_OFFER / 1000,
     "thousand tokens", R["titan_1k"], f"docs/lab3-evaluation-report.md 2.6 (2 query embeddings per offer); {PL}",
     "100 tokens per query is assumed; our meter recorded calls, not tokens per call.")
 row("agent: Claude Haiku 4.5 input tokens", BEDROCK, AGENT_CALLS * OFFER_IN_TOKENS, "tokens",
     R["haiku_in"], f"not built (Track C); {PL}",
-    f"{AGENT_CALLS:,.0f} calls at the offer system's measured 4,000 input tokens. Least certain line in the model.")
+    f"{AGENT_CALLS:,.0f} calls at the offer system's measured 4,103.5 input tokens. Least certain line in the model.")
 row("agent: Claude Haiku 4.5 output tokens", BEDROCK, AGENT_CALLS * OFFER_OUT_TOKENS, "tokens",
-    R["haiku_out"], f"not built (Track C); {PL}", "Same calls at 120 output tokens.")
+    R["haiku_out"], f"not built (Track C); {PL}", "Same calls at 124.2 output tokens.")
 
 # --- Human labor
 row("labor: data engineer, ML engineer, model monitor", LABOR, FTE * HOURS_PER_FTE, "hours", LABOR_RATE,

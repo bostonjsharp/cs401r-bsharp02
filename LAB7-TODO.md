@@ -231,8 +231,10 @@ subtotals, every dollar figure in Section 2 traced).
 - Scale factor **263.9** (34.5M transactions a year from the case, 456-day window, over our
   163,255 raw rows). Glue range moves the answer only from $0.00791 to $0.00841; the
   linear-scaling assumption is the real uncertainty and the text says so.
-- Platform total **$49,293.82 a month, 58.0% of the $85,000 budget**; without labor
-  $10,893.82, 12.8%. Labor is 77.9% of the total, Bedrock 91.4% of the non-labor cost.
+- Platform total **$49,565.61 a month, 58.3% of the $85,000 budget**; without labor
+  $11,165.61, 13.1%. Labor is 77.5% of the total, Bedrock 91.5% of the non-labor cost.
+  (Revised in Phase 3: offer tokens and call time now come from the 16 metered calls in
+  `docs/lab3-evidence/rag_eval.csv`, 4,103.5 in / 124.2 out / 2.154 s, not rounded figures.)
 - 2d: endpoint -> daily Batch Transform, $183.87 -> $6.84, saves **$177.03 (96.3%)**, and
   voids the availability and latency SLOs; quality and fairness survive.
 
@@ -251,15 +253,26 @@ subtotals, every dollar figure in Section 2 traced).
 
 ## Phase 3 - Metric pyramid, Section 1 (FREE, 45 min)
 
-- [ ] Churn: at least 2 metrics in each of 4 layers, each with calculation, owner (named
+- [x] Churn: at least 2 metrics in each of 4 layers, each with calculation, owner (named
       role from the stakeholder table, `northstar-scenario-overview.md:108-115`), frequency,
       threshold-and-action. Reuse what exists: `ChurnAlertVolume`,
       `ChurnAlertVolumeRatio`, `DriftDetected`, Recall@10% SLO, `ModelLatency` (microseconds)
-- [ ] Offer generation (Track B): same, from Lab 3 evaluation harness metrics plus the
+- [x] Offer generation (Track B): same, from Lab 3 evaluation harness metrics plus the
       case's 6% to 12% redemption goal and 2-second response constraint
-- [ ] Causal links: every adjacent link labelled Validated or Assumed (Validated only if same
+- [x] Causal links: every adjacent link labelled Validated or Assumed (Validated only if same
       population, same window, existing pipeline). At least 2 Assumed per system, each with
       the validating experiment
+
+Status 2026-11-30: **done, no AWS calls.** Section 1 has 11 churn metrics and 9 offer
+metrics, every one with calculation, named owner, frequency and threshold-plus-action.
+Churn links: 1 Validated (narrowly), 2 Assumed. Offer links: 3 Assumed. Thresholds that are
+not already in the repo are marked *Proposed*.
+
+**Found while doing it:** `docs/lab3-evidence/rag_eval.csv` has per-call tokens and latency
+for 16 offer calls. Offer generation is **already over the case's 2-second limit** (median
+2,124 ms, p95 2,612 ms, 11 of 16 over 2,000 ms). That goes in the pyramid and is worth a
+line in Section 3. The same file replaced the rounded token and timing inputs in the cost
+model (see the Phase 2 note above).
 
 ## Phase 4 - Executive scorecard, Section 3 (FREE, 40 min)
 

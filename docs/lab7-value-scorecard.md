@@ -10,7 +10,63 @@ case overview) or **assumption** (stated as one). The cost arithmetic is in
 
 ## 1. Metric Pyramid
 
-<!-- Phase 3 -->
+Two systems: **churn prediction** (deployed in Labs 5 and 6, torn down since) and **offer
+generation**, Track B (built and evaluated in Lab 3, never deployed as a service).
+
+Owners are roles from the NorthStar stakeholder table. The "Today" column says what we
+have actually measured; "not captured" means no pipeline in the platform records it.
+Thresholds that exist in the repo are cited; the rest are proposed here and marked so.
+
+### 1.1 Churn prediction
+
+| Layer | Metric | Calculation | Owner | Frequency | Decision: threshold and action | Today |
+|---|---|---|---|---|---|---|
+| Model / System | **Recall@10%** | Churners in the top 10% of scores / all churners, on customers whose 90-day label has matured | Maya Chen (CDO) | Weekly, on predictions made 90 days earlier | Below 0.25 in a week: freeze feature and model changes, retrain. Two weeks running or any week below 0.20: roll back to the previous approved model (Lab 6 SLO 3) | 0.3318 on 3,000 validation customers (ceiling 0.4545) |
+| Model / System | **AUC lift over the recency-only rule** | Model AUC minus AUC of `days_since_last_purchase` alone, bootstrap 95% interval | Maya Chen (CDO) | Every retrain (weekly) | Lower bound of the interval at or below zero: the build fails and nothing is registered (Lab 4 gate C2) | +0.0640, interval [0.0452, 0.0838] |
+| Model / System | **`ModelLatency` p95** | 95th percentile of model time per request, in microseconds | James Wu (VP Technology) | Every minute | Above 200,000 microseconds for 3 minutes: page the on-call engineer. Above 500,000 for 5 minutes: page and consider rollback (Lab 6 alarms 2 and 3) | 5,030 microseconds |
+| Model Output | **Churn alert volume ratio** | Today's count of scores at or above 0.5 / trailing 7-day average (`ChurnAlertVolumeRatio`) | Maya Chen (CDO) | Daily | Below 0.7: ticket (Lab 6 alarm 7); outside 0.7 to 1.3 together with drift: fall back to the rule-based score (Runbook A, option B) | One datapoint: 289 of 800 scored at or above 0.5 |
+| Model Output | **Input drift** | PSI on 3 features (drift above 0.2), KS p-value on 2 (drift below 0.05), champion's captured requests against the training baseline (`DriftDetected`) | Maya Chen (CDO) | Daily | Any feature over its threshold: ticket and Runbook A (Lab 6 alarm 5). PSI above 0.5 or cause unknown: fall back to the rule-based score until a retrain is ready | No drift: PSI 0.008 to 0.033, p-values 0.61 and 0.89, on 718 records |
+| Model Output | **Contact-slot share by loyalty tier** | Share of the top-decile list in each tier, and recall per tier at the global cutoff | Sarah Okafor (Chief Privacy Officer) | Weekly | Recall gap between best and worst tier above 10 points for 2 weeks: only fairness changes may ship (Lab 6 SLO 4) | In breach: Bronze holds 211 of 300 slots; recall gap 31 points |
+| User Experience | **Offer redemption rate, top decile** | Offers redeemed within 30 days / offers delivered to the model's list | David Park (VP Marketing) | Weekly, per campaign | *Proposed:* below 6% (the generic offer's rate in the case) for 4 campaigns: stop and redesign the offer. At or above 12%: widen the list | Not captured. No offer has been sent |
+| User Experience | **Opt-out rate after contact** | Unsubscribes and complaints within 7 days / customers contacted | Priya Nair (VP Customer Experience) | Weekly, per campaign | *Proposed:* above the opt-out rate of ordinary marketing mail for 2 campaigns: cap contact frequency to once per 90 days per customer | Not captured |
+| Business Outcome | **Incremental 90-day retention** | 90-day churn rate of a random held-out tenth of the top decile (no offer) minus that of the contacted nine tenths | David Park (VP Marketing) | Monthly, on cohorts contacted 90 days earlier | *Proposed:* interval on the difference includes zero after two cohorts: Hold, no expansion. Difference above zero: convert to dollars below | Not captured. The holdout is designed (Lab 6 runbook 1.3) but nothing runs it |
+| Business Outcome | **Annual churn rate** | Customers active 12 months ago and inactive now / customers active 12 months ago | Maya Chen (CDO) | Quarterly | Not on a path from 18% to 14%: re-set the target with the board (Section 3 shows why it will not be) | 18% (case). Not measured by the platform |
+| Business Outcome | **Net retained value** | Customers saved (from the holdout comparison) x $340 lifetime value, minus offer discounts given, minus platform cost | Robert Hess (CFO) | Quarterly | *Proposed:* negative for 2 quarters: Redesign or Decommission | Cost side known: $522.50 a month (Section 2b). Value side not captured |
+
+**Causal links, churn**
+
+| Link | Claim | Status | Why, and what would validate it |
+|---|---|---|---|
+| Model / System -> Model Output | A model that ranks well offline produces the same ranking, and a stable alert volume, when served | **Validated**, narrowly | Both sides were measured on the same population in the same window by pipelines that exist: the Lab 6 traffic was 800 customers from the same validation split the offline metrics come from, scored by the same v4 artifact through the endpoint, captured and counted by `publish_metrics.py`. It is validated for that one day. It stays validated in production only if the weekly matured-label job (SLO 3) is actually run |
+| Model Output -> User Experience | Customers the model puts in the top decile respond to a retention offer at least as well as customers chosen by the old recency rule | **Assumed** | No offer was ever sent and nothing records delivery or redemption. Being likely to leave is not the same as being persuadable; the model was trained on the first and never saw the second. **Experiment:** send the same offer to two random samples, one from the model's top decile and one from the recency rule's top decile (days since last purchase), and compare 30-day redemption |
+| User Experience -> Business Outcome | A redeemed offer is a customer who would otherwise have left | **Assumed** | 27% of the top decile were never going to leave (precision 0.73), and they are the likeliest to redeem. Redemption can rise while churn does not move. **Experiment:** the randomized holdout inside the top decile, read at 90 days, which measures the difference in churn directly and does not pass through redemption at all |
+
+### 1.2 Offer generation (Track B)
+
+| Layer | Metric | Calculation | Owner | Frequency | Decision: threshold and action | Today |
+|---|---|---|---|---|---|---|
+| Model / System | **Faithfulness** | RAGAS: statements in the offer supported by the retrieved policy text and customer profile / all statements, judged by an LLM | Maya Chen (CDO) | Every prompt or retrieval change, and a weekly sample of 200 sent offers | *Proposed:* below 0.50 on the fixed test set (our value less its run-to-run range): the change does not ship | 0.554 (4 cases x 2 runs) |
+| Model / System | **Response time, p95** | 95th percentile of end-to-end generation time per offer | James Wu (VP Technology) | Continuous | Above 2,000 ms (the case's limit): offers are not generated at display time; they are generated in batch ahead of the campaign | **Over the limit already:** median 2,124 ms, p95 2,612 ms; 11 of 16 calls exceeded 2,000 ms |
+| Model / System | **Cost per offer** | Input tokens x input rate + output tokens x output rate | Robert Hess (CFO) | Monthly | *Proposed:* above $0.01 per offer: review prompt size before volume grows | $0.0052 (4,103.5 input and 124.2 output tokens) |
+| Model Output | **Policy-violation rate** | Offers stating a benefit, discount, points rule or return term that the policy does not give that customer / offers generated, by rule check against the tier guidelines | Sarah Okafor (Chief Privacy Officer) | Every offer, before sending | *Proposed:* a violating offer is not sent. Above 1% of a day's offers: stop sending and revert the last prompt change | No rate measured. Lab 3 documented 2 failing offers (a wrong claim about points expiry, tier arithmetic from the wrong number) among 7 examined by hand |
+| Model Output | **Deep-discount share to high-value customers** | Offers with a discount at or above the generic 20% that go to Gold or Platinum members / offers to those tiers | David Park (VP Marketing) | Weekly | *Proposed:* above zero: fix the tier rule; the case's margin goal is to keep deep discounts away from these customers | Not measured |
+| User Experience | **Offer redemption rate** | Offers redeemed within 30 days / offers delivered | David Park (VP Marketing) | Weekly, per campaign | Below the generic offer's 6% for 4 campaigns: revert to the generic offer. At or above 12% (the case's goal): make personalized offers the default | Not captured. 6% is the case's figure for the generic offer |
+| User Experience | **Offer open and click rate** | Opens and clicks / offers delivered | David Park (VP Marketing) | Weekly, per campaign | *Proposed:* below the generic offer's rate: the problem is the message, not the offer, so change the creative before the model | Not captured |
+| Business Outcome | **Incremental revenue per offer sent** | 90-day revenue per customer, personalized arm minus generic arm, / offers sent | Robert Hess (CFO) | Monthly, on cohorts 90 days old | *Proposed:* at or below cost per offer plus discount given: Hold | Not captured |
+| Business Outcome | **Margin per redeemed offer** | Order margin after discount, personalized offers minus generic 20% offers | David Park (VP Marketing) | Monthly | *Proposed:* below the generic offer's margin: tighten the discount rules | Not captured |
+
+**Causal links, offer generation**
+
+| Link | Claim | Status | Why, and what would validate it |
+|---|---|---|---|
+| Model / System -> Model Output | A higher faithfulness score means fewer offers that break tier policy | **Assumed** | Faithfulness was scored on 16 outputs and violations were found by reading 7; the two were never computed on the same set, and the same model writes and judges. **Experiment:** generate 400 offers, score faithfulness, and have a person apply the rule check blind; compare violation rates between the lower and upper half by faithfulness |
+| Model Output -> User Experience | An offer that is policy-correct and personalized is redeemed more often than the generic 20% discount | **Assumed** | The 6% to 12% goal is the case's hope, not a measurement. **Experiment:** A/B test inside the top decile, personalized offer against the generic one, 30-day redemption |
+| User Experience -> Business Outcome | More redemptions mean more revenue and margin, not just discounts given to customers who would have bought anyway | **Assumed** | A redemption by someone who was going to buy at full price is a loss. **Experiment:** the same A/B test with a third, no-offer arm, followed for 90 days on revenue and margin per customer |
+
+No link in the offer chain is validated, because nothing downstream of generation exists
+yet. The first link is the cheapest to close: it needs 400 generated offers (about $2 of
+tokens at $0.0052 each) and a few hours of someone's reading. Sample sizes and success
+criteria for the weakest links are in Section 5.
 
 ## 2. Unit Economics
 
@@ -122,24 +178,24 @@ asked once a day or once a week.
 | Category | Monthly cost ($) | Stated assumption |
 |---|---|---|
 | Compute (training) | 1.96 | Churn only: weekly retrain, scaled by customer count, failed runs included. Offer generation and the agent use a foundation model with no fine-tuning, so they train nothing. |
-| Compute (inference) | 200.90 | Churn endpoint $167.90 as built. Offer generation and the agent were never deployed as services; their orchestration is priced on Lambda at 0.5 GB and 2 seconds per call (the case's response limit, used as a ceiling): $15.35 and $17.65. |
+| Compute (inference) | 203.43 | Churn endpoint $167.90 as built. Offer generation and the agent were never deployed as services; their orchestration is priced on Lambda at 0.5 GB (assumed) and 2.154 seconds per call (our measured mean offer call, `docs/lab3-evidence/rag_eval.csv`): $16.52 and $19.01. |
 | Data pipeline, storage and transfer | 733.67 | **Glue is here, once.** Daily Glue pass at scale factor 263.9 ($592.14 ETL, $1.36 crawler), Feature Store writes $79.84, reads $15.97 and storage $0.95, S3 $0.40 (24 months of transactions, three copies), one NAT gateway all month $32.85 plus $10.16 of data through it. |
-| Third-party APIs and services (Bedrock) | 9,951.93 | Offers: 910,000 a month (the top 10%, 210,000 customers, once per weekly campaign) at our measured 4,000 input and 120 output tokens, $4,608.24 with embeddings. Agent: 264,017 routine contacts a month (14,000 a day x 62%), four model calls each at the same token counts, $5,343.69. **The agent was not built; calls per contact is assumed, and this is the least certain line.** |
+| Third-party APIs and services (Bedrock) | 10,221.19 | Offers: 910,000 a month (the top 10%, 210,000 customers, once per weekly campaign) at our measured 4,103.5 input and 124.2 output tokens per offer (mean of 16 metered calls), $4,732.86 with embeddings. Agent: 264,017 routine contacts a month (14,000 a day x 62%), four model calls each at the same token counts, $5,488.33. **The agent was not built; calls per contact is assumed, and this is the least certain line.** |
 | Human labor (at $80/hr) | 38,400.00 | Three full-time people, one for each human role the platform defines (data engineer, ML engineer, model monitor), 160 hours a month each. |
 | Platform and tooling | 5.36 | As built in Lab 6: nine alarms, one composite alarm, nine custom metrics, a daily drift job, weekly CI build and pipeline run, one KMS key. Experiment tracking is the serverless MLflow App at no charge. |
-| **Total** | **49,293.82** | |
+| **Total** | **49,565.61** | |
 
-**Against the $85,000 budget.** The total is 58.0% of budget. The budget line in the case
+**Against the $85,000 budget.** The total is 58.3% of budget. The budget line in the case
 names "compute, storage, and third-party services"; on that reading, without labor, the
-platform costs **$10,893.82, or 12.8% of budget**. Either way it fits, and what the
+platform costs **$11,165.61, or 13.1% of budget**. Either way it fits, and what the
 numbers imply is more useful than the fit:
 
 - **The churn system is a rounding error.** Everything in 2b, $522.50, is 0.6% of the
   budget. No decision about instance types or Glue settings can move the total.
-- **Tokens are the AWS bill.** Bedrock is 91.4% of the non-labor cost, and it is the
-  product of three numbers: calls, tokens per call and price per token. The 4,000-token
+- **Tokens are the AWS bill.** Bedrock is 91.5% of the non-labor cost, and it is the
+  product of three numbers: calls, tokens per call and price per token. The 4,100-token
   prompt and the weekly contact volume are the decisions that matter.
-- **People are the platform's cost.** Labor is 77.9% of the total. Anything that saves an
+- **People are the platform's cost.** Labor is 77.5% of the total. Anything that saves an
   engineer a day a month is worth more than the whole churn endpoint.
 - **A billing model can matter more than usage.** SageMaker's MLflow Tracking Server does
   the job of the App we used and bills $0.60 an hour whether or not anyone logs a run:
