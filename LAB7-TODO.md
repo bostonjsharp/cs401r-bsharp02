@@ -342,15 +342,37 @@ with n for each, and names User Experience as the least observed layer.
 
 ## Phase 6 - Teardown gate and submit (30 min)
 
-- [ ] `bash scripts/teardown-lab6.sh` (idempotent), then an independent sweep of every region
+- [x] `bash scripts/teardown-lab6.sh` (idempotent), then an independent sweep of every region
       touched: endpoints/configs/models, monitoring schedules, processing jobs, scalable
       targets, **anomaly detectors**, NAT gateways, unattached EIPs. Save to
       `docs/lab7-teardown-output.txt`
-- [ ] README: `## Lab 7: metrics and business value` section in the existing shape
-- [ ] Pre-tag checks: five section headings present; CSV header exact; check script passes;
+- [x] README: `## Lab 7: metrics and business value` section in the existing shape
+- [x] Pre-tag checks: five section headings present; CSV header exact; check script passes;
       Section 3 grep for banned terms is empty; no "TBD"; `scripts/check-secrets.sh` clean
 - [ ] Boston reads and edits the document
 - [ ] Commit, `git tag lab7-submit`, push both. **[Boston]** paste the repo URL in Canvas
+
+Status 2026-12-01: **teardown gate, README and pre-tag checks done. Left: Boston's
+read-through, commit, tag, push, Canvas.**
+
+- `scripts/teardown-lab6.sh` ran clean (nothing found, 8 regions, `TEARDOWN COMPLETE`).
+  It overwrites `docs/lab6-teardown-output.txt`, so its output was saved as
+  `docs/lab7-teardown-output.txt` and the Lab 6 file was restored to its committed state.
+- `scripts/lab7-final-sweep.py` checked all 17 enabled regions, including NAT gateways,
+  unattached Elastic IPs, endpoint configs, models and MLflow tracking servers, which the
+  script above does not: `SWEEP CLEAN`.
+- Pre-tag checks: 5 of 5 sections and no other `##` heading; CSV header exact; cost check
+  `CONSISTENT`; no technical terms in Section 3; no TBD or placeholders; 13 of 13 fields;
+  11 churn and 9 offer metrics with no empty cells; 5 Assumed links, 1 Validated;
+  `check-secrets.sh` CLEAN.
+
+To submit:
+
+    git add README.md LAB7-TODO.md docs/lab7-teardown-output.txt scripts/lab7-final-sweep.py
+    git commit -m "Lab 7: metrics, unit economics, value scorecard, evidence"
+    git push origin main
+    git tag lab7-submit
+    git push origin lab7-submit
 
 ## Rubric cross-reference
 

@@ -452,6 +452,52 @@ baseline, no drift (PSI 0.008 to 0.032, KS p-values 0.61 and 0.89), champion
 p95 5,030 microseconds, all alarms `OK`. The traffic was the validation split
 of the same snapshot, so a clean result is the expected one.
 
+## Lab 7: metrics and business value
+
+No infrastructure. Lab 7 measures what Labs 1 to 6 built: a metric pyramid for
+the churn model and the offer generator, unit economics from our own measured
+usage times the published rate card, an executive scorecard, a value
+methodology note and a reflection. The deliverable is
+`docs/lab7-value-scorecard.md`; its cost arithmetic is
+`docs/lab7-cost-model.csv`.
+
+| File | What it is |
+|---|---|
+| `scripts/lab7-pull-rates.py` | Pulls 31 usage types from the AWS Price List API (free) with every price dimension and its `description` |
+| `scripts/lab7-pull-usage.py` | Reads our usage quantities from Cost Explorer, monthly and daily (2 requests, $0.02) |
+| `scripts/lab7-cost-model.py` | Builds the cost CSV from named inputs: measured usage, pulled rates, case figures and stated assumptions |
+| `scripts/lab7-check-cost-model.py` | Checks the CSV header, usage x rate on every row, the column sum against the stated total, and every dollar figure in Section 2 |
+| `scripts/lab7-final-sweep.py` | Read-only sweep of every enabled region for anything still billing |
+
+### Run it (AWS, read-only: about $0.02)
+
+```bash
+source .venv/Scripts/activate
+python scripts/lab7-pull-rates.py          # free
+python scripts/lab7-pull-usage.py          # 2 Cost Explorer requests
+python scripts/lab7-cost-model.py          # no AWS; writes docs/lab7-cost-model.csv
+python scripts/lab7-check-cost-model.py    # prints CONSISTENT
+bash scripts/teardown-lab6.sh              # idempotent; overwrites docs/lab6-teardown-output.txt
+python scripts/lab7-final-sweep.py         # appends to docs/lab7-teardown-output.txt
+```
+
+### Lab 7 documents and evidence
+
+| File | What it shows |
+|---|---|
+| `docs/lab7-value-scorecard.md` | the five sections: metric pyramid, unit economics, executive value scorecard, value methodology note, measurement reflection |
+| `docs/lab7-cost-model.csv` | 35 rows, one per cost line; the `monthly_cost_usd` column sums to the total stated in Section 2c. Rows marked `NOT ADOPTED` are priced alternatives carried at 0.00 |
+| `docs/lab7-rate-card-output.txt` | the rate card as returned by the Price List API on 2026-12-01 (UTC) |
+| `docs/lab7-usage-output.txt` | Cost Explorer usage quantities, September to November 2026; every line billed $0.00 |
+| `docs/lab7-teardown-output.txt` | the final teardown run and the all-region sweep; ends `SWEEP CLEAN` |
+
+Measured from our own usage: the churn model costs about $0.008 per 1,000
+predictions at 2.1M customers scored daily, two thirds of it data preparation;
+the whole platform is estimated at $49,565.61 a month against an $85,000
+budget, 78% of it labor and most of the rest Bedrock tokens. The CDO's
+18% to 14% target would need the retention offer to keep 67% of the departing
+customers it reaches; about 17.3% is the supportable figure.
+
 ## Evidence
 
 | File | What it shows |

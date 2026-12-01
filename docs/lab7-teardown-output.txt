@@ -1,0 +1,61 @@
+NorthStar Lab 6 teardown - account 829485866627, region us-east-1
+started 2026-12-01T16:38:29Z
+
+
+1 - Monitoring schedules (delete before the endpoint)
+  OK    none found
+
+2 - In-flight monitoring processing jobs
+  OK    none running
+
+3 - Auto-scaling targets
+  OK    none registered
+
+4 - Endpoint and its dependencies
+  OK    endpoint northstar-churn-prod not present
+
+5 - CloudWatch alarms
+  OK    none found
+
+5b - CloudWatch anomaly detectors (orphaned by terraform destroy)
+  OK    none found
+
+6 - Captured inference data (retained by design)
+  OK    0 capture object(s) left in s3://northstar-dev-data-829485866627/datacapture/ (7-day lifecycle)
+  OK    0 monitoring artifact(s) retained under s3://northstar-dev-data-829485866627/monitoring/
+
+7 - Verification (independent all-region sweep)
+  OK    us-east-1 clean
+  OK    us-east-2 clean
+  OK    us-west-1 clean
+  OK    us-west-2 clean
+  OK    eu-west-1 clean
+  OK    eu-central-1 clean
+  OK    ap-southeast-1 clean
+  OK    ap-northeast-1 clean
+
+TEARDOWN COMPLETE - nothing is billing hourly.
+finished 2026-12-01T16:39:56Z
+evidence written to docs/lab6-teardown-output.txt
+
+===== Independent all-region sweep (scripts/lab7-final-sweep.py)  2026-12-01T16:40:17Z =====
+17 enabled regions checked; a region is listed in full only if something is left.
+  OK    ap-northeast-1: 0 of everything
+  OK    ap-northeast-2: 0 of everything
+  OK    ap-northeast-3: 0 of everything
+  OK    ap-south-1: 0 of everything
+  OK    ap-southeast-1: 0 of everything
+  OK    ap-southeast-2: 0 of everything
+  OK    ca-central-1: 0 of everything
+  OK    eu-central-1: 0 of everything
+  OK    eu-north-1: 0 of everything
+  OK    eu-west-1: 0 of everything
+  OK    eu-west-2: 0 of everything
+  OK    eu-west-3: 0 of everything
+  OK    sa-east-1: 0 of everything
+  OK    us-east-1: 0 of everything
+  OK    us-east-2: 0 of everything
+  OK    us-west-1: 0 of everything
+  OK    us-west-2: 0 of everything
+
+SWEEP CLEAN - no endpoints, configs, models, schedules, jobs, scalable targets, anomaly detectors, NAT gateways or unattached Elastic IPs in any region.
