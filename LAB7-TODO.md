@@ -276,8 +276,8 @@ model (see the Phase 2 note above).
 
 ## Phase 4 - Executive scorecard, Section 3 (FREE, 40 min)
 
-- [ ] Required structure verbatim; no AUC, PSI, recall or drift vocabulary anywhere in it
-- [ ] "Can We Hit the Stated Target?" arithmetic (preview, to be redone with our numbers):
+- [x] Required structure verbatim; no AUC, PSI, recall or drift vocabulary anywhere in it
+- [x] "Can We Hit the Stated Target?" arithmetic (preview, to be redone with our numbers):
       4 points of 2.1M = **84,000 customers/yr** to retain; 378,000 leave per year; the top
       10% is 210,000 contacts; at the measured catch rate (~31%) about 117,000 of the leavers
       are in the contact list (bridging assumption stated); so the offer must save roughly
@@ -285,9 +285,39 @@ model (see the Phase 2 note above).
       6%, goal 12%. Verdict: target not reachable. Achievable at 12%: about 14,000 saved,
       18% to about 17.3%, worth about $4.8M/yr against a platform that costs a small
       fraction of that. Then what would have to change
-- [ ] One sourced external benchmark for retention-offer save rates (web search, cited)
-- [ ] Attribution: randomized holdout inside the top decile, counterfactual, confidence + why
-- [ ] Recommendations: churn and offer generation, with rationale; open questions
+- [x] One sourced external benchmark for retention-offer save rates (web search, cited)
+- [x] Attribution: randomized holdout inside the top decile, counterfactual, confidence + why
+- [x] Recommendations: churn and offer generation, with rationale; open questions
+
+Status 2026-11-30: **done, no AWS calls.** Section 3 is about 1,050 words including tables (long for "one page"; trim the Open
+Questions or the second attribution comparison if it must be shorter), the required
+structure with its headings one level down (so the file still has exactly five `##`
+sections), and no technical vocabulary (scanned).
+
+**Final arithmetic (ours, replaces the preview above):** 84,000 needed; 0.3318 x 378,000 =
+125,420 leavers on the list; required save rate 84,000 / 125,420 = **67%** (40% of all
+contacted). At 12%: 15,050 kept, 18% -> 17.3%, $5.1M. At 6%: 7,525, 17.6%, $2.6M. A perfect
+list still needs 40%; contacting every leaver still needs 22%.
+
+**New measurement:** the recency-only rule's Recall@10% is **0.2998** (about 198 of 660;
+AUC 0.7338), computed locally on `.dryrun/features.csv` with the training split. Caveat:
+that is the Docker dry-run feature file, while the model's 0.3318 is from the CI run on
+the S3 features, and the script's own "baseline AUC" (0.7208) is a fitted one-feature
+model, not the raw ranking. Section 4 must say so. `churn_risk_score` ranks identically to
+recency.
+
+**For Boston to check:**
+
+- Benchmark used: Ascarza, Iyengar and Schleicher telecom experiment (10% left with the
+  offer, 6% without), as told by the authors in a Knowledge at Wharton interview that was
+  read. It is the interview's account, not the paper's table.
+- Benchmark not used: Godinho de Matos, Ferreira and Belo, Marketing Science 37(5) 2018,
+  793-811. A search summary said proactive calls cut churn 1.9 points from 17.2%, which
+  would be a better benchmark (about 11% of would-be leavers saved), but the publisher
+  page refused the fetch and a second search could not confirm the figures. If you can
+  open the paper through the library, it is worth adding.
+- Recommendations: Churn = **Expand** (into a holdout campaign), Offers = **Redesign**.
+  Change them if you read the evidence differently.
 
 ## Phase 5 - Methodology note + reflection, Sections 4 and 5 (FREE, 35 min)
 

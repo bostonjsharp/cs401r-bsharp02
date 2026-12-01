@@ -245,7 +245,103 @@ percent of the platform's cost: the right architecture, and not where the money 
 
 ## 3. Executive Value Scorecard
 
-<!-- Phase 4 -->
+### NorthStar AI Platform — Q4 2026 Value Scorecard
+
+Prepared for Maya Chen (CDO) and Robert Hess (CFO).
+
+#### Platform Summary
+
+NorthStar loses about 18% of its 2.1 million active customers a year, $128.5M in lifetime
+value (2.1M x 18% x $340). The platform ranks every customer by how likely they are to
+stop buying in the next 90 days, and writes a tailored retention offer for those at the
+top of the list. Both systems are built and tested. Neither has run a live campaign, so
+customer-outcome figures below are projections from test results.
+
+#### Systems in Production
+
+| System | Business Metric | Current Performance | vs. Target | Status |
+|--------|----------------|---------------------|------------|--------|
+| Churn Prediction | Annual customer loss rate | 18% (no campaign has run) | Target 14%; best supportable case about 17.3% | **Action Required** (the target, not the system) |
+| Churn Prediction | Departing customers who are on the 10% contact list | 33% in testing; the simple "has not bought lately" rule gets 30% | Minimum 25% | On Track |
+| Offer Generation | Offers redeemed | Not measured, none sent. Today's generic 20% discount: 6% | Goal 12% | Watch |
+| Offer Generation | Time to produce an offer | 2.1 seconds typical; 11 of 16 test offers over the limit | Limit 2 seconds | **Action Required** |
+
+Estimated running cost: about $49,600 a month for the whole platform with staff, against
+an $85,000 budget. Prediction is about $520 of that.
+
+#### Can We Hit the Stated Target?
+
+**No, and not because the prediction is weak.**
+
+1. **The target needs 84,000 customers kept a year**: 4% of 2.1 million.
+2. **We can reach about 125,000 of the 378,000 who leave.** The program contacts the
+   210,000 customers ranked most at risk, and in testing that list held 33% of those who
+   went on to leave. (This applies a rate measured on a 10,000-customer sample over 90
+   days to the whole base over a year: an assumption, and the first thing a live campaign
+   should check.)
+3. **So the offer must keep 67% of the departing customers it reaches**, two in every
+   three, or 40% of everyone contacted.
+4. **Offers do not do that.** Today's offer is redeemed by 6% of recipients; the goal for
+   the personalized one is 12%. A redemption is not always a customer saved: in one
+   published telecom experiment, customers sent a retention offer left at a higher rate
+   (10%) than those left alone (6%) [1].
+
+| If the offer keeps | Customers kept a year | Loss rate becomes | Lifetime value kept |
+|---|---|---|---|
+| 6% of leavers reached (today's rate) | about 7,500 | 17.6% | about $2.6M |
+| 12% (the goal) | about 15,000 | 17.3% | about $5.1M |
+| 67% (what 14% requires) | 84,000 | 14.0% | $28.6M |
+
+The first two rows are upper limits: they count every redemption as a customer saved.
+
+**What would have to change is the offer, not the prediction.** A perfect list of 210,000
+real leavers would still need the offer to keep 40% of them. Contacting all 378,000
+leavers with a 12% offer keeps about 45,000, half of what is needed. The offer's save rate
+decides this, and it is the one number nobody has measured.
+
+**Recommendation:** replace "18% to 14% in a year" with "18% to about 17.3%, confirmed by
+a controlled test". That is still about $5M of customer value a year from a platform that
+costs under $0.6M a year to run.
+
+#### Attribution
+
+**Method: randomized holdout.** In every campaign, a random one in ten customers on the
+contact list receives no offer. After 90 days we compare how many in each group are still
+buying. **The counterfactual** is that untouched tenth: the same kind of customers in the
+same weeks with no offer. Without it, every customer who stays looks like a success,
+including the many who were never leaving. A second comparison, a list drawn by the "has
+not bought lately" rule and sent the same offer, shows what the prediction adds over what
+marketing would do anyway.
+
+**Confidence: Low today**, because no customer has received an offer and everything past
+that point is projected. **High once the test has run**: with 21,000 held out and 189,000
+contacted, a one-point difference in customers kept is clearly visible. First reliable
+reading: about four months after the first campaign.
+
+#### Investment Recommendation
+
+| System | Recommendation | Rationale |
+|--------|----------------|-----------|
+| Churn Prediction | **Expand** into a live campaign with a holdout | Costs about $6,300 a year and reaches roughly 12,000 more departing customers a year than the free rule. At today's 6% offer that is worth about $250,000 a year, forty times its cost. It cannot deliver 14% alone and should not be judged against it |
+| Offer Generation | **Redesign**, then test | Costs about $57,000 a year at planned volume, and the whole case rests on it. It is slower than the 2-second limit, and 2 of 7 offers checked by hand contained an error about loyalty-program rules. Write offers ahead of each campaign, check each against the rules, then prove 6% to 12% against the generic offer before scaling |
+
+#### Open Questions
+
+- **Does the offer keep customers, or only get redeemed?** Closed by the holdout; first
+  answer in about four months.
+- **Does the personalized offer beat the generic one, and at what margin?** Send each to a
+  random half of one campaign's list; compare redemptions at 30 days and revenue at 90.
+  The discount given away is in no figure above.
+- **Does the 33% hold on the real customer base?** The test sample loses customers faster
+  than the company does. Score the full base once and count 90 days later.
+- **Nothing records what customers do after contact.** Offers sent, opened and redeemed
+  are not captured anywhere today. That is the first thing to build.
+
+[1] E. Ascarza, R. Iyengar and M. Schleicher, "The Perils of Proactive Churn Prevention
+Using Plan Recommendations", as described by the authors in Knowledge at Wharton, "Why
+Offering Rewards to Stay Can Drive Customers Away", 11 June 2015,
+https://knowledge.wharton.upenn.edu/article/why-retention-plans-dont-work/ (read
+2026-11-30). The 6% and 12% redemption figures are from the NorthStar case overview.
 
 ## 4. Value Methodology Note
 
