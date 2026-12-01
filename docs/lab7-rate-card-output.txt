@@ -1,0 +1,172 @@
+Lab 7 rate card: AWS Price List API (aws pricing get-products)
+Pulled: 2026-12-01T05:00:41Z   endpoint: us-east-1   priced region: us-east-1
+Every price dimension returned is listed, including tiers we are not in.
+
+===== SageMaker Hosting ml.m5.large  (the Lab 5/6 endpoint, 2 instances) =====
+$ aws pricing get-products --service-code AmazonSageMaker --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=USE1-Host:ml.m5.large'
+  description : $0.115 per Hosting ml.m5.large hour in US East (N. Virginia)
+  pricePerUnit: USD 0.1150000000 per Hrs   range 0..Inf   operation RunInstance   effective 2026-11-01
+
+===== SageMaker Batch Transform ml.m5.large  (Task 2d alternative to the 24x7 endpoint) =====
+$ aws pricing get-products --service-code AmazonSageMaker --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=USE1-Tsform:ml.m5.large'
+  description : $0.115 per BatchTransform Job ml.m5.large hour in US East (N. Virginia)
+  pricePerUnit: USD 0.1150000000 per Hrs   range 0..Inf   operation RunInstance   effective 2026-11-01
+
+===== SageMaker Serverless Inference 2 GB  (Task 2d alternative considered) =====
+$ aws pricing get-products --service-code AmazonSageMaker --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=USE1-ServerlessInf:Mem-2GB'
+  description : $0.00004 per sec for Serverless Inference Mem-2GB in US East (N. Virginia)
+  pricePerUnit: USD 0.0000400000 per seconds   range 0..Inf   operation Serverless   effective 2026-11-01
+
+===== SageMaker Training ml.m5.large  (Lab 4 CI training step (on-demand rate; CI used spot)) =====
+$ aws pricing get-products --service-code AmazonSageMaker --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=USE1-Train:ml.m5.large'
+  description : $0.115 per Training ml.m5.large hour in US East (N. Virginia)
+  pricePerUnit: USD 0.1150000000 per Hrs   range 0..Inf   operation RunInstance   effective 2026-11-01
+
+===== SageMaker Processing ml.t3.medium  (Lab 6 Evidently drift job) =====
+$ aws pricing get-products --service-code AmazonSageMaker --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=USE1-Processing:ml.t3.medium'
+  description : $0.05 per Processing ml.t3.medium hour in US East (N. Virginia)
+  pricePerUnit: USD 0.0500000000 per Hrs   range 0..Inf   operation RunInstance   effective 2026-11-01
+
+===== Feature Store read request units  (one online read per prediction) =====
+$ aws pricing get-products --service-code AmazonSageMaker --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=USE1-FeatureStore:ReadRequestUnits'
+  description : $0.25 per million SageMaker Feature Store read request units in US East (N. Virginia)
+  pricePerUnit: USD 0.0000002500 per ReadRequestUnits   range 0..Inf   operation PayPerRequestThroughput   effective 2026-11-01
+
+===== Feature Store write request units  (Lab 2 ingestion) =====
+$ aws pricing get-products --service-code AmazonSageMaker --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=USE1-FeatureStore:WriteRequestUnits'
+  description : $1.25 per million SageMaker Feature Store write request units in US East (N. Virginia)
+  pricePerUnit: USD 0.0000012500 per WriteRequestUnits   range 0..Inf   operation PayPerRequestThroughput   effective 2026-11-01
+
+===== Feature Store online storage  (online store) =====
+$ aws pricing get-products --service-code AmazonSageMaker --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=USE1-FeatureStore:TimedAndPITRStorage'
+  description : $0.45 per GB-Month of SageMaker Feature Store Storage in US East (N. Virginia)
+  pricePerUnit: USD 0.4500000000 per GB-Mo   range 0..Inf   operation TimedStorage   effective 2026-11-01
+
+===== MLflow Tracking Server, Small  (the alternative we did NOT pick; Lab 3 uses the serverless MLflow App) =====
+$ aws pricing get-products --service-code AmazonSageMaker --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=USE1-MLflow:TrackingServerCompute-Small'
+  description : $0.60 per Small Tracking Server hour in US East (N. Virginia)
+  pricePerUnit: USD 0.6000000000 per Hours   range 0..Inf   operation RunTrackingServer   effective 2026-11-01
+
+===== Glue ETL  (Lab 2 transform + feature jobs) =====
+$ aws pricing get-products --service-code AWSGlue --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=USE1-ETL-DPU-Hour'
+  description : $0.44 per Data Processing Unit-Hour for AWS Glue ETL job
+  pricePerUnit: USD 0.4400000000 per DPU-Hour   range 0..Inf   operation Jobrun   effective 2026-12-01
+
+===== Glue ETL Flex  (cheaper execution class) =====
+$ aws pricing get-products --service-code AWSGlue --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=USE1-ETL-Flex-DPU-Hour'
+  description : $0.29 per Data Processing Unit-Hour for AWS Glue Flex ETL job
+  pricePerUnit: USD 0.2900000000 per DPU-Hour   range 0..Inf   operation FlexJobrun   effective 2026-12-01
+
+===== Glue Crawler  (Lab 2 raw crawler) =====
+$ aws pricing get-products --service-code AWSGlue --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=USE1-Crawler-DPU-Hour'
+  description : $0.44 per Data Processing Unit-Hour for AWS Glue crawler
+  pricePerUnit: USD 0.4400000000 per DPU-Hour   range 0..Inf   operation CrawlerRun   effective 2026-12-01
+
+===== S3 Standard storage  (data lake bucket) =====
+$ aws pricing get-products --service-code AmazonS3 --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=TimedStorage-ByteHrs'
+  description : $0.023 per GB - first 50 TB / month of storage used
+  pricePerUnit: USD 0.0230000000 per GB-Mo   range 0..51200   operation -   effective 2026-11-01
+  description : $0.022 per GB - next 450 TB / month of storage used
+  pricePerUnit: USD 0.0220000000 per GB-Mo   range 51200..512000   operation -   effective 2026-11-01
+  description : $0.021 per GB - storage used / month over 500 TB
+  pricePerUnit: USD 0.0210000000 per GB-Mo   range 512000..Inf   operation -   effective 2026-11-01
+
+===== S3 PUT/COPY/POST/LIST requests  (data lake bucket) =====
+$ aws pricing get-products --service-code AmazonS3 --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=Requests-Tier1'
+  description : $0.005 per 1,000 PUT, COPY, POST, or LIST requests
+  pricePerUnit: USD 0.0000050000 per Requests   range 0..Inf   operation -   effective 2026-11-01
+
+===== S3 GET requests  (data lake bucket) =====
+$ aws pricing get-products --service-code AmazonS3 --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=Requests-Tier2'
+  description : $0.004 per 10,000 GET and all other requests
+  pricePerUnit: USD 0.0000004000 per Requests   range 0..Inf   operation -   effective 2026-11-01
+
+===== CloudWatch alarm  (Lab 6: 8 alarms + rollback alarm) =====
+$ aws pricing get-products --service-code AmazonCloudWatch --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=CW:AlarmMonitorUsage'
+  description : $0.10 per alarm metric month (standard resolution) - US East (Northern Virginia)
+  pricePerUnit: USD 0.1000000000 per Alarms   range 0..Inf   operation -   effective 2026-11-01
+
+===== CloudWatch custom metric  (Lab 6 NorthStar/ChurnModel metrics. TIERED: read every description) =====
+$ aws pricing get-products --service-code AmazonCloudWatch --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=CW:MetricMonitorUsage'
+  description : $0.30 per metric-month for the first 10,000 metrics - US East (Northern Virginia)
+  pricePerUnit: USD 0.3000000000 per Metrics   range 0..10000   operation -   effective 2026-11-01
+  description : $0.10 per metric-month for the next 240,000 metrics - US East (Northern Virginia)
+  pricePerUnit: USD 0.1000000000 per Metrics   range 10000..250000   operation -   effective 2026-11-01
+  description : $0.05 per metric-month for the next 750,000 metrics - US East (Northern Virginia)
+  pricePerUnit: USD 0.0500000000 per Metrics   range 250000..1000000   operation -   effective 2026-11-01
+  description : $0.02 per metric-month  for over 1,000,000 metrics - US East (Northern Virginia)
+  pricePerUnit: USD 0.0200000000 per Metrics   range 1000000..Inf   operation -   effective 2026-11-01
+
+===== CloudWatch API requests  (GetMetricStatistics etc.) =====
+$ aws pricing get-products --service-code AmazonCloudWatch --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=CW:Requests'
+  description : $0.01 per 1,000 requests
+  pricePerUnit: USD 0.0000100000 per Requests   range 0..Inf   operation -   effective 2026-11-01
+
+===== NAT Gateway hours  (Lab 1/2 VPC) =====
+$ aws pricing get-products --service-code AmazonEC2 --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=NatGateway-Hours'
+  description : $0.045 per NAT Gateway Hour
+  pricePerUnit: USD 0.0450000000 per Hrs   range 0..Inf   operation NatGateway   effective 2026-11-01
+
+===== NAT Gateway data  (Lab 1/2 VPC) =====
+$ aws pricing get-products --service-code AmazonEC2 --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=NatGateway-Bytes'
+  description : $0.045 per GB Data Processed by NAT Gateways
+  pricePerUnit: USD 0.0450000000 per GB   range 0..Inf   operation NatGateway   effective 2026-11-01
+
+===== CodeBuild Linux small  (Lab 4 CI builds) =====
+$ aws pricing get-products --service-code CodeBuild --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=USE1-Build-Min:Linux:g1.small'
+  description : AWS CodeBuild - Build minutes on build.general1.small - US East (Northern Virginia)
+  pricePerUnit: USD 0.0050000000 per minutes   range 0..Inf   operation -   effective 2026-08-01
+
+===== CloudWatch composite alarm  (Lab 6 drift-notify composite alarm) =====
+$ aws pricing get-products --service-code AmazonCloudWatch --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=CW:CompositeAlarmMonitorUsage'
+  description : $0.50 per composite alarm month - US East (Northern Virginia)
+  pricePerUnit: USD 0.5000000000 per Alarms   range 0..Inf   operation -   effective 2026-11-01
+
+===== CodePipeline action minutes  (Lab 4 pipeline) =====
+$ aws pricing get-products --service-code AWSCodePipeline --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=USE1-actionExecutionMinute'
+  description : $0.002 per action execution minute
+  pricePerUnit: USD 0.0020000000 per minutes   range 0..Inf   operation -   effective 2026-07-01
+
+===== KMS customer managed key  (Lab 1 bucket encryption key) =====
+$ aws pricing get-products --service-code awskms --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=us-east-1-KMS-Keys'
+  description : $1 per customer managed KMS key version in US East (N. Virginia)
+  pricePerUnit: USD 1.0000000000 per Keys   range 0..Inf   operation -   effective 2026-11-01
+
+===== Lambda compute  (not built: orchestration for offer generation and the agent in the 2c estimate) =====
+$ aws pricing get-products --service-code AWSLambda --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=Lambda-GB-Second'
+  description : AWS Lambda - Total Compute - US East (Northern Virginia)-Tier-1
+  pricePerUnit: USD 0.0000166667 per Lambda-GB-Second   range 0..6000000000   operation -   effective 2026-11-01
+  description : AWS Lambda - Total Compute - US East (Northern Virginia)-Tier-2
+  pricePerUnit: USD 0.0000150000 per Lambda-GB-Second   range 6000000000..15000000000   operation -   effective 2026-11-01
+  description : AWS Lambda - Total Compute - US East (Northern Virginia)-Tier-3
+  pricePerUnit: USD 0.0000133334 per Lambda-GB-Second   range 15000000000..Inf   operation -   effective 2026-11-01
+
+===== Lambda requests  (not built: orchestration for offer generation and the agent in the 2c estimate) =====
+$ aws pricing get-products --service-code AWSLambda --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=Request'
+  description : AWS Lambda - Total Requests - US East (Northern Virginia)
+  pricePerUnit: USD 0.0000002000 per Requests   range 0..Inf   operation -   effective 2026-11-01
+
+===== Bedrock Claude Haiku 4.5 input tokens  (Lab 3 Track B offer generation and RAGAS judge) =====
+$ aws pricing get-products --service-code AmazonBedrockFoundationModels --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=USE1-MP:USE1_InputTokenCount-Units' 'Type=TERM_MATCH,Field=model,Value=Claude Haiku 4.5'
+  description : AWS Marketplace software usage|us-east-1|Million Input Tokens Regional
+  pricePerUnit: USD 1.1000000000 per 1M tokens   range 0..Inf   operation -   effective 2026-11-01
+
+===== Bedrock Claude Haiku 4.5 output tokens  (Lab 3 Track B offer generation and RAGAS judge) =====
+$ aws pricing get-products --service-code AmazonBedrockFoundationModels --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=USE1-MP:USE1_OutputTokenCount-Units' 'Type=TERM_MATCH,Field=model,Value=Claude Haiku 4.5'
+  description : AWS Marketplace software usage|us-east-1|Million Response Tokens Regional
+  pricePerUnit: USD 5.5000000000 per 1M tokens   range 0..Inf   operation -   effective 2026-11-01
+
+===== Bedrock Claude Haiku 4.5 batch input tokens  (batch alternative for offers) =====
+$ aws pricing get-products --service-code AmazonBedrockFoundationModels --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=USE1-MP:USE1_InputTokenCount_Batch-Units' 'Type=TERM_MATCH,Field=model,Value=Claude Haiku 4.5'
+  description : AWS Marketplace software usage|us-east-1|Million Batch Input Tokens Regional
+  pricePerUnit: USD 0.5500000000 per 1M tokens   range 0..Inf   operation -   effective 2026-11-01
+
+===== Bedrock Claude Haiku 4.5 batch output tokens  (batch alternative for offers) =====
+$ aws pricing get-products --service-code AmazonBedrockFoundationModels --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=USE1-MP:USE1_OutputTokenCount_Batch-Units' 'Type=TERM_MATCH,Field=model,Value=Claude Haiku 4.5'
+  description : AWS Marketplace software usage|us-east-1|Million Batch Response Tokens Regional
+  pricePerUnit: USD 2.7500000000 per 1M tokens   range 0..Inf   operation -   effective 2026-11-01
+
+===== Bedrock Titan Text Embeddings V2  (Lab 3 Track B retrieval index and queries) =====
+$ aws pricing get-products --service-code AmazonBedrock --region us-east-1 --filters 'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' 'Type=TERM_MATCH,Field=usagetype,Value=USE1-TitanEmbeddingV2-Text-input-tokens'
+  description : $0.00002 per 1K tokens for TitanEmbeddingsV2-Text-input-tokens in US East
+  pricePerUnit: USD 0.0000200000 per 1K tokens   range 0..Inf   operation InvokeModelInference   effective 2026-12-01

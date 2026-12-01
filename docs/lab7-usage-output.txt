@@ -1,0 +1,212 @@
+Lab 7 usage: AWS Cost Explorer, GetCostAndUsage, grouped by SERVICE and USAGE_TYPE
+Pulled: 2026-12-01T04:47:43Z   window 2026-09-01 to 2026-12-01 (end exclusive)
+Quantities are in each usage type's own unit (hours, DPU-hours, requests, GB-months).
+
+===== 1. Monthly usage quantity by service and usage type =====
+-- 2026-09-01 to 2026-10-01
+AWS Cost Explorer                            USE1-APIRequest                                      qty         1.000000   billed $0.0000
+AWS Data Transfer                            USE1-USE2-AWS-Out-Bytes                              qty         0.000000   billed $-0.0000
+AWS Glue                                     USE1-Catalog-Request                                 qty       141.000000   billed $0.0000
+AWS Glue                                     USE1-Catalog-Storage                                 qty         0.005556   billed $0.0000
+AWS Glue                                     USE1-Crawler-DPU-Hour                                qty         0.141056   billed $0.0000
+AWS Glue                                     USE1-ETL-DPU-Hour                                    qty         0.167778   billed $0.0000
+AWS Glue                                     USE2-Catalog-Request                                 qty        45.000000   billed $0.0000
+AWS Key Management Service                   us-east-1-KMS-Requests                               qty        80.000000   billed $0.0000
+AWS Key Management Service                   us-east-2-KMS-Requests                               qty         3.000000   billed $0.0000
+AWS Secrets Manager                          USE1-AWSSecretsManagerAPIRequest                     qty         3.000000   billed $-0.0000
+AWS Secrets Manager                          USE2-AWSSecretsManagerAPIRequest                     qty         4.000000   billed $-0.0000
+AWS Service Catalog                          USE1-SC-API-Calls                                    qty         4.000000   billed $0.0000
+Amazon Bedrock                               USE1-TitanEmbeddingV2-Text-input-tokens              qty         0.005000   billed $0.0000
+Amazon DynamoDB                              ReadRequestUnits                                     qty        45.000000   billed $0.0000
+Amazon DynamoDB                              WriteRequestUnits                                    qty        38.000000   billed $0.0000
+Amazon Elastic Compute Cloud - Compute       DataTransfer-In-Bytes                                qty         0.000013   billed $0.0000
+Amazon Elastic Compute Cloud - Compute       DataTransfer-Out-Bytes                               qty         0.000000   billed $0.0000
+Amazon Elastic File System                   USE1-TimedStorage-ByteHrs                            qty         0.000000   billed $-0.0000
+Amazon SageMaker                             DataTransfer-Out-Bytes                               qty         0.000001   billed $0.0000
+Amazon SageMaker                             DataTransfer-Regional-Bytes                          qty         0.003531   billed $0.0000
+Amazon SageMaker                             USE1-FeatureStore:ReadRequestUnits                   qty         4.000000   billed $0.0000
+Amazon SageMaker                             USE1-FeatureStore:WriteRequestUnits                  qty      9999.000000   billed $0.0000
+Amazon SageMaker                             USE1-Studio:JupyterLab-ml.t3.medium                  qty         0.023903   billed $0.0000
+Amazon SageMaker                             USE1-Studio:VolumeUsage.gp3                          qty         0.002101   billed $0.0000
+Amazon Simple Notification Service           Requests-Tier1                                       qty         3.000000   billed $0.0000
+Amazon Simple Notification Service           USE2-Requests-Tier1                                  qty         4.000000   billed $0.0000
+Amazon Simple Queue Service                  Requests-RBP                                         qty         3.000000   billed $0.0000
+Amazon Simple Queue Service                  USE2-Requests-Tier1                                  qty         3.000000   billed $0.0000
+Amazon Simple Storage Service                DataTransfer-In-Bytes                                qty         0.013344   billed $0.0000
+Amazon Simple Storage Service                DataTransfer-Out-Bytes                               qty         0.009398   billed $0.0000
+Amazon Simple Storage Service                Global-Bucket-Hrs-FreeTier                           qty         0.054167   billed $0.0000
+Amazon Simple Storage Service                Requests-Tier1                                       qty       271.000000   billed $0.0000
+Amazon Simple Storage Service                Requests-Tier2                                       qty      1117.000000   billed $-0.0000
+Amazon Simple Storage Service                TimedStorage-ByteHrs                                 qty         0.000068   billed $-0.0000
+Amazon Simple Storage Service                USE1-USE2-AWS-Out-Bytes                              qty         0.000002   billed $0.0000
+Amazon Simple Storage Service                USE2-Requests-Tier1                                  qty         4.000000   billed $0.0000
+Amazon Virtual Private Cloud                 USE1-PublicIPv4:IdleAddress                          qty         0.051111   billed $0.0000
+Amazon Virtual Private Cloud                 USE1-PublicIPv4:InUseAddress                         qty         0.334167   billed $0.0000
+AmazonCloudWatch                             CW:GMD-Metrics                                       qty       332.000000   billed $0.0000
+AmazonCloudWatch                             USE1-DataProcessing-Bytes                            qty         0.002586   billed $0.0000
+AmazonCloudWatch                             USE1-TimedStorage-ByteHrs                            qty         0.000013   billed $0.0000
+Claude Haiku 4.5 (Amazon Bedrock Edition)    USE1-MP:USE1_InputTokenCount-Units                   qty         0.000010   billed $0.0000
+Claude Haiku 4.5 (Amazon Bedrock Edition)    USE1-MP:USE1_OutputTokenCount-Units                  qty         0.000004   billed $0.0000
+EC2 - Other                                  DataTransfer-Regional-Bytes                          qty         0.027646   billed $0.0000
+EC2 - Other                                  NatGateway-Bytes                                     qty         0.027646   billed $-0.0000
+EC2 - Other                                  NatGateway-Hours                                     qty         1.000000   billed $0.0000
+EC2 - Other                                  USE1-USE2-AWS-In-Bytes                               qty         0.000000   billed $0.0000
+
+-- 2026-10-01 to 2026-11-01
+AWS CloudFormation                           USE1-Resource-Operation-Count                        qty        14.000000   billed $0.0000
+AWS CodePipeline                             USE1-actionExecutionMinute                           qty        24.000000   billed $0.0000
+AWS Cost Explorer                            USE1-APIRequest                                      qty         8.000000   billed $0.0000
+AWS Data Transfer                            USE1-USE2-AWS-Out-Bytes                              qty         0.000000   billed $-0.0000
+AWS Glue                                     USE1-Catalog-Request                                 qty       161.000000   billed $0.0000
+AWS Glue                                     USE1-Catalog-Storage                                 qty         0.002688   billed $0.0000
+AWS Glue                                     USE1-Crawler-DPU-Hour                                qty         0.159723   billed $0.0000
+AWS Glue                                     USE1-ETL-DPU-Hour                                    qty         0.322222   billed $0.0000
+AWS Glue                                     USE2-Catalog-Request                                 qty        61.000000   billed $0.0000
+AWS Key Management Service                   us-east-1-KMS-Requests                               qty       425.000000   billed $0.0000
+AWS Key Management Service                   us-east-2-KMS-Requests                               qty         1.000000   billed $0.0000
+AWS Secrets Manager                          USE1-AWSSecretsManagerAPIRequest                     qty         1.000000   billed $0.0000
+AWS Step Functions                           DataTransfer-In-Bytes                                qty         0.000001   billed $0.0000
+AWS Step Functions                           DataTransfer-Out-Bytes                               qty         0.000000   billed $0.0000
+Amazon Athena                                USE1-DataScannedInTB                                 qty         0.000040   billed $0.0000
+Amazon Bedrock                               USE1-TitanEmbeddingV2-Text-input-tokens              qty        11.613000   billed $0.0000
+Amazon DynamoDB                              ReadRequestUnits                                     qty        47.000000   billed $0.0000
+Amazon DynamoDB                              WriteRequestUnits                                    qty        44.000000   billed $0.0000
+Amazon Elastic Compute Cloud - Compute       DataTransfer-In-Bytes                                qty         0.000052   billed $0.0000
+Amazon Elastic File System                   USE1-TimedStorage-ByteHrs                            qty         0.000000   billed $-0.0000
+Amazon SageMaker                             DataTransfer-Regional-Bytes                          qty         0.007061   billed $0.0000
+Amazon SageMaker                             USE1-FeatureStore:WriteRequestUnits                  qty     19998.000000   billed $0.0000
+Amazon SageMaker                             USE1-TrSpt:ml.m5.large                               qty         0.046389   billed $0.0000
+Amazon SageMaker                             USE1-Train:VolumeUsage.gp2                           qty         0.004783   billed $-0.0000
+Amazon Simple Notification Service           DataTransfer-In-Bytes                                qty         0.000023   billed $0.0000
+Amazon Simple Notification Service           DataTransfer-Out-Bytes                               qty         0.000016   billed $0.0000
+Amazon Simple Notification Service           DeliveryAttempts-SMTP                                qty         6.000000   billed $0.0000
+Amazon Simple Notification Service           Requests-Tier1                                       qty        31.000000   billed $0.0000
+Amazon Simple Queue Service                  Requests-RBP                                         qty         1.000000   billed $0.0000
+Amazon Simple Queue Service                  USE2-Requests-Tier1                                  qty         1.000000   billed $0.0000
+Amazon Simple Storage Service                DataTransfer-In-Bytes                                qty         0.026427   billed $0.0000
+Amazon Simple Storage Service                DataTransfer-Out-Bytes                               qty         0.007212   billed $0.0000
+Amazon Simple Storage Service                Global-Bucket-Hrs-FreeTier                           qty         0.125000   billed $0.0000
+Amazon Simple Storage Service                Requests-Tier1                                       qty       437.000000   billed $0.0000
+Amazon Simple Storage Service                Requests-Tier2                                       qty      1952.000000   billed $0.0000
+Amazon Simple Storage Service                TimedStorage-ByteHrs                                 qty         0.000887   billed $0.0000
+Amazon Simple Storage Service                USE1-USE2-AWS-Out-Bytes                              qty         0.000000   billed $0.0000
+Amazon Simple Storage Service                USE2-Requests-Tier1                                  qty         3.000000   billed $0.0000
+Amazon Simple Storage Service                USE2-Vectors-Request-Tier1                           qty         2.000000   billed $0.0000
+Amazon Virtual Private Cloud                 USE1-PublicIPv4:IdleAddress                          qty         0.090556   billed $0.0000
+Amazon Virtual Private Cloud                 USE1-PublicIPv4:InUseAddress                         qty         1.201390   billed $0.0000
+AmazonCloudWatch                             CW:AlarmMonitorUsage                                 qty         0.000784   billed $0.0000
+AmazonCloudWatch                             CW:MetricMonitorUsage                                qty         0.029570   billed $0.0000
+AmazonCloudWatch                             CW:Requests                                          qty        11.000000   billed $0.0000
+AmazonCloudWatch                             USE1-DataProcessing-Bytes                            qty         0.005291   billed $0.0000
+AmazonCloudWatch                             USE1-TimedStorage-ByteHrs                            qty         0.000037   billed $0.0000
+Claude Haiku 4.5 (Amazon Bedrock Edition)    USE1-MP:USE1_InputTokenCount-Units                   qty         0.679029   billed $0.0000
+Claude Haiku 4.5 (Amazon Bedrock Edition)    USE1-MP:USE1_OutputTokenCount-Units                  qty         0.091412   billed $0.0000
+CodeBuild                                    USE1-Build-Min:Linux:g1.small                        qty        18.000000   billed $0.0000
+EC2 - Other                                  DataTransfer-Regional-Bytes                          qty         0.055926   billed $0.0000
+EC2 - Other                                  NatGateway-Bytes                                     qty         0.055926   billed $-0.0000
+EC2 - Other                                  NatGateway-Hours                                     qty         3.000000   billed $0.0000
+EC2 - Other                                  USE1-APE1-AWS-In-Bytes                               qty         0.000000   billed $0.0000
+EC2 - Other                                  USE1-APS1-AWS-In-Bytes                               qty         0.000000   billed $0.0000
+EC2 - Other                                  USE1-APS2-AWS-In-Bytes                               qty         0.000000   billed $0.0000
+EC2 - Other                                  USE1-USE2-AWS-In-Bytes                               qty         0.000000   billed $0.0000
+
+-- 2026-11-01 to 2026-12-01
+AWS CloudFormation                           USE1-Resource-Operation-Count                        qty        14.000000   billed $0.0000
+AWS CodePipeline                             USE1-actionExecutionMinute                           qty        14.000000   billed $0.0000
+AWS Data Transfer                            USW2-USE1-AWS-Out-Bytes                              qty         0.000000   billed $-0.0000
+AWS Glue                                     USE1-Catalog-Request                                 qty       149.000000   billed $0.0000
+AWS Glue                                     USE1-Catalog-Storage                                 qty         0.030556   billed $0.0000
+AWS Glue                                     USE1-Crawler-DPU-Hour                                qty         0.211000   billed $0.0000
+AWS Glue                                     USE1-ETL-DPU-Hour                                    qty         0.456111   billed $0.0000
+AWS Glue                                     USE2-Catalog-Request                                 qty        56.000000   billed $0.0000
+AWS Key Management Service                   us-east-1-KMS-Requests                               qty       322.000000   billed $0.0000
+Amazon DynamoDB                              ReadRequestUnits                                     qty        31.000000   billed $0.0000
+Amazon DynamoDB                              WriteRequestUnits                                    qty        25.000000   billed $0.0000
+Amazon Elastic Compute Cloud - Compute       DataTransfer-In-Bytes                                qty         0.000329   billed $0.0000
+Amazon Elastic Compute Cloud - Compute       DataTransfer-Out-Bytes                               qty         0.000000   billed $0.0000
+Amazon Elastic File System                   USE1-TimedStorage-ByteHrs                            qty         0.000000   billed $-0.0000
+Amazon SageMaker                             DataTransfer-Regional-Bytes                          qty         0.010592   billed $0.0000
+Amazon SageMaker                             USE1-FeatureStore:TimedAndPITRStorage                qty         0.000018   billed $-0.0000
+Amazon SageMaker                             USE1-FeatureStore:WriteRequestUnits                  qty     29997.000000   billed $0.0000
+Amazon SageMaker                             USE1-Host:VolumeUsage.gp2                            qty         0.034615   billed $-0.0000
+Amazon SageMaker                             USE1-Host:ml.m5.large                                qty         3.115334   billed $0.0000
+Amazon SageMaker                             USE1-Hst:Data-Bytes-In                               qty         0.000144   billed $0.0000
+Amazon SageMaker                             USE1-Hst:Data-Bytes-Out                              qty         0.000080   billed $0.0000
+Amazon SageMaker                             USE1-Processing:VolumeUsage.gp2                      qty         0.000949   billed $0.0000
+Amazon SageMaker                             USE1-Processing:ml.t3.medium                         qty         0.034167   billed $0.0000
+Amazon SageMaker                             USE1-TrSpt:ml.m5.large                               qty         0.028611   billed $-0.0000
+Amazon SageMaker                             USE1-Train:VolumeUsage.gp2                           qty         0.003403   billed $-0.0000
+Amazon Simple Notification Service           DataTransfer-In-Bytes                                qty         0.000019   billed $0.0000
+Amazon Simple Notification Service           Requests-Tier1                                       qty        82.000000   billed $0.0000
+Amazon Simple Storage Service                DataTransfer-In-Bytes                                qty         0.033909   billed $0.0000
+Amazon Simple Storage Service                DataTransfer-Out-Bytes                               qty         0.081047   billed $0.0000
+Amazon Simple Storage Service                Global-Bucket-Hrs-FreeTier                           qty         0.120833   billed $0.0000
+Amazon Simple Storage Service                Requests-Tier1                                       qty      1563.000000   billed $-0.0000
+Amazon Simple Storage Service                Requests-Tier2                                       qty      2309.000000   billed $0.0000
+Amazon Simple Storage Service                TimedStorage-ByteHrs                                 qty         0.002006   billed $-0.0000
+Amazon Simple Storage Service                USE2-Requests-Tier1                                  qty         3.000000   billed $0.0000
+Amazon Simple Storage Service                USW2-Requests-Tier1                                  qty         1.000000   billed $0.0000
+Amazon Simple Storage Service                USW2-USE1-AWS-Out-Bytes                              qty         0.000000   billed $0.0000
+Amazon Virtual Private Cloud                 USE1-PublicIPv4:IdleAddress                          qty         0.091945   billed $0.0000
+Amazon Virtual Private Cloud                 USE1-PublicIPv4:InUseAddress                         qty         6.408056   billed $0.0000
+AmazonCloudWatch                             CW:AlarmMonitorUsage                                 qty         0.016898   billed $0.0000
+AmazonCloudWatch                             CW:CompositeAlarmMonitorUsage                        qty         0.000463   billed $0.0000
+AmazonCloudWatch                             CW:MetricMonitorUsage                                qty         0.234722   billed $0.0000
+AmazonCloudWatch                             CW:Requests                                          qty       268.000000   billed $0.0000
+AmazonCloudWatch                             DashboardsUsageHour-Basic                            qty         0.001389   billed $0.0000
+AmazonCloudWatch                             USE1-DataProcessing-Bytes                            qty         0.007870   billed $0.0000
+AmazonCloudWatch                             USE1-TimedStorage-ByteHrs                            qty         0.000260   billed $0.0000
+CodeBuild                                    USE1-Build-Min:Linux:g1.small                        qty        12.000000   billed $0.0000
+EC2 - Other                                  DataTransfer-Regional-Bytes                          qty         0.085289   billed $0.0000
+EC2 - Other                                  NatGateway-Bytes                                     qty         0.085286   billed $-0.0000
+EC2 - Other                                  NatGateway-Hours                                     qty         9.000000   billed $0.0000
+EC2 - Other                                  USE1-APS1-AWS-In-Bytes                               qty         0.000001   billed $0.0000
+EC2 - Other                                  USE1-APS2-AWS-In-Bytes                               qty         0.000000   billed $0.0000
+EC2 - Other                                  USE1-EU-AWS-In-Bytes                                 qty         0.000000   billed $0.0000
+EC2 - Other                                  USE1-EUN1-AWS-In-Bytes                               qty         0.000000   billed $0.0000
+EC2 - Other                                  USE1-EUS1-AWS-In-Bytes                               qty         0.000000   billed $0.0000
+EC2 - Other                                  USE1-USE2-AWS-In-Bytes                               qty         0.000002   billed $0.0000
+EC2 - Other                                  USE1-USW2-AWS-In-Bytes                               qty         0.000000   billed $0.0000
+
+===== 2. Daily usage quantity, compute and pipeline usage types only =====
+2026-09-29  USE1-TitanEmbeddingV2-Text-input-tokens              qty       0.005000
+2026-09-29  USE1-MP:USE1_InputTokenCount-Units                   qty       0.000010
+2026-09-29  USE1-MP:USE1_OutputTokenCount-Units                  qty       0.000004
+2026-09-30  USE1-Crawler-DPU-Hour                                qty       0.141056
+2026-09-30  USE1-ETL-DPU-Hour                                    qty       0.167778
+2026-09-30  USE1-FeatureStore:ReadRequestUnits                   qty       4.000000
+2026-09-30  USE1-FeatureStore:WriteRequestUnits                  qty    9999.000000
+2026-09-30  NatGateway-Hours                                     qty       1.000000
+2026-10-14  USE1-TitanEmbeddingV2-Text-input-tokens              qty       5.954000
+2026-10-14  USE1-MP:USE1_InputTokenCount-Units                   qty       0.011368
+2026-10-14  USE1-MP:USE1_OutputTokenCount-Units                  qty       0.000404
+2026-10-15  USE1-TitanEmbeddingV2-Text-input-tokens              qty       5.659000
+2026-10-15  USE1-MP:USE1_InputTokenCount-Units                   qty       0.667661
+2026-10-15  USE1-MP:USE1_OutputTokenCount-Units                  qty       0.091008
+2026-10-16  USE1-Crawler-DPU-Hour                                qty       0.109167
+2026-10-16  USE1-ETL-DPU-Hour                                    qty       0.157778
+2026-10-16  USE1-FeatureStore:WriteRequestUnits                  qty    9999.000000
+2026-10-16  NatGateway-Hours                                     qty       1.000000
+2026-10-30  USE1-Crawler-DPU-Hour                                qty       0.050556
+2026-10-30  USE1-ETL-DPU-Hour                                    qty       0.164444
+2026-10-30  USE1-FeatureStore:WriteRequestUnits                  qty    9999.000000
+2026-10-30  USE1-TrSpt:ml.m5.large                               qty       0.046389
+2026-10-30  USE1-Build-Min:Linux:g1.small                        qty      18.000000
+2026-10-30  NatGateway-Hours                                     qty       2.000000
+2026-11-13  USE1-Crawler-DPU-Hour                                qty       0.102444
+2026-11-13  USE1-ETL-DPU-Hour                                    qty       0.172222
+2026-11-13  USE1-FeatureStore:WriteRequestUnits                  qty    9999.000000
+2026-11-13  USE1-TrSpt:ml.m5.large                               qty       0.013611
+2026-11-13  USE1-Build-Min:Linux:g1.small                        qty       6.000000
+2026-11-13  NatGateway-Hours                                     qty       1.000000
+2026-11-14  USE1-FeatureStore:TimedAndPITRStorage                qty       0.000018
+2026-11-14  USE1-Host:ml.m5.large                                qty       2.377879
+2026-11-14  USE1-TrSpt:ml.m5.large                               qty       0.015000
+2026-11-14  USE1-Build-Min:Linux:g1.small                        qty       6.000000
+2026-11-14  NatGateway-Hours                                     qty       6.000000
+2026-11-22  USE1-Crawler-DPU-Hour                                qty       0.108556
+2026-11-22  USE1-ETL-DPU-Hour                                    qty       0.283889
+2026-11-22  USE1-FeatureStore:WriteRequestUnits                  qty   19998.000000
+2026-11-22  USE1-Host:ml.m5.large                                qty       0.737454
+2026-11-22  USE1-Processing:ml.t3.medium                         qty       0.034167
+2026-11-22  NatGateway-Hours                                     qty       2.000000
